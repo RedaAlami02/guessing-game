@@ -1,30 +1,29 @@
 #!/usr/bin/env bash
-# Fichier: guessinggame.sh
+# File: guessinggame.sh
 
-function count_files {
-    echo $(ls -1 | wc -l)
+function get_file_count {
+    local count=$(ls -1 | wc -l)
+    echo $count
 }
 
-target=$(count_files)
-guess=-1
+file_count=$(get_file_count)
+user_guess=-1
 
 echo "Bienvenue dans le jeu de devinettes !"
-echo "Combien de fichiers se trouvent dans ce répertoire ?"
+echo "Pouvez-vous deviner combien de fichiers se trouvent dans ce dossier ?"
 
-while [[ $guess -ne $target ]]
+while [[ $user_guess -ne $file_count ]]
 do
-    read -p "Entrez votre nombre : " guess
+    read -p "Entrez votre estimation : " user_guess
 
-    if [[ $guess -lt $target ]]
+    if [[ $user_guess -lt $file_count ]]
     then
-        echo "C'est trop bas !"
-    elif [[ $guess -gt $target ]]
+        echo "C'est trop bas ! Réessayez."
+    elif [[ $user_guess -gt $file_count ]]
     then
-        echo "C'est trop haut !"
+        echo "C'est trop haut ! Réessayez."
     fi
 done
 
 echo "Félicitations ! Vous avez trouvé le bon nombre."
 echo "Le programme est maintenant terminé."
-# Ligne de remplissage pour respecter la contrainte de taille
-# Fin du script Bash
